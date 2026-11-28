@@ -24,10 +24,10 @@ __meta__ = {
 }
 
 [node name="drawRect" type="ColorRect" parent="UI/Base"]
-margin_left = 22.0
-margin_top = -410.0
-margin_right = 62.0
-margin_bottom = -370.0
+offset_left = 22.0
+offset_top = -410.0
+offset_right = 62.0
+offset_bottom = -370.0
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -35,20 +35,20 @@ __meta__ = {
 [node name="ExitButton" type="Button" parent="UI/Base"]
 anchor_left = 1.0
 anchor_right = 1.0
-margin_left = -130.84
-margin_top = -593.718
-margin_right = -2.84021
-margin_bottom = -561.718
+offset_left = -130.84
+offset_top = -593.718
+offset_right = -2.84021
+offset_bottom = -561.718
 text = "Exit"
 __meta__ = {
 "_edit_use_anchors_": false
 }
 
 [node name="ExitDialog" type="ConfirmationDialog" parent="UI/Base"]
-margin_left = 397.938
-margin_top = -343.674
-margin_right = 597.938
-margin_bottom = -273.674
+offset_left = 397.938
+offset_top = -343.674
+offset_right = 597.938
+offset_bottom = -273.674
 
 [node name="WalkableArea" parent="." instance=ExtResource( 1 )]
 position = Vector2( -259.247, -30.9193 )

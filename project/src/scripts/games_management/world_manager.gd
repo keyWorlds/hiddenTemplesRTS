@@ -11,13 +11,13 @@ var spawner
 
 var resources = 0
 
-onready var brave = preload("res://src/scenes/units/unit_basic.tscn")
+@onready var brave = preload("res://src/scenes/units/unit_basic.tscn")
 
 #onready var button = preload("res://src/scenes/ui/Buttons.tscn")
 #onready var create_brave_button = preload("res://src/scenes/ui/ButtonsCU.tscn")
 #onready var popunit_button = preload("res://src/scenes/ui/ButtonPop.tscn")
-onready var area2d = preload("res://src/scenes/ui/Area2D.tscn")
-onready var exitDialog = get_node("UI/Base/ExitDialog")
+@onready var area2d = preload("res://src/scenes/ui/Area2D.tscn")
+@onready var exitDialog = get_node("UI/Base/ExitDialog")
 
 func _ready():
 	units = get_tree().get_nodes_in_group("units")
@@ -71,7 +71,7 @@ func areaSelected(obj):
 	var start = obj.start
 	var end = obj.end
 	
-	var area = area2d.instance()
+	var area = area2d.instantiate()
 	add_child(area)
 
 	var body_list = area.get_overlapping_bodies()
@@ -111,7 +111,7 @@ func _on_ExitButton_pressed():
 	exitDialog.popup()
 
 func _on_ExitDialog_confirmed():
-	get_tree().change_scene("res://src/scenes/ui/Menu.tscn")
+	get_tree().change_scene_to_file("res://src/scenes/ui/Menu.tscn")
 	pass
 
 ## units

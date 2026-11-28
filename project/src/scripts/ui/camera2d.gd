@@ -1,14 +1,14 @@
 extends Camera2D
 
-export var camera_speed = 15.0
-export var panSpeed = 10.0
-export var zoomspeed = 10.0
-export var zoommargin = 0.1
-export var zoommin = 0.5
-export var zoommax = 3.0
+@export var camera_speed = 15.0
+@export var panSpeed = 10.0
+@export var zoomspeed = 10.0
+@export var zoommargin = 0.1
+@export var zoommin = 0.5
+@export var zoommax = 3.0
 
-export var marginX = 200.0
-export var marginY = 100.0
+@export var marginX = 200.0
+@export var marginY = 100.0
 
 var initialPos
 var currentPos
@@ -28,14 +28,14 @@ var zooming = false
 
 var moveToPoint = Vector2()
 
-onready var rectd = $"../UI/Base/drawRect"
+@onready var rectd = $"../UI/Base/drawRect"
 
 signal areaSelected
 signal start_move_selection
 
 func _ready():
-	connect("areaSelected", get_parent(), "areaSelected", [self])
-	connect("start_move_selection", get_parent(), "start_move_selection", [self])
+	connect("areaSelected", Callable(get_parent(), "areaSelected").bind(self))
+	connect("start_move_selection", Callable(get_parent(), "start_move_selection").bind(self))
 
 func _process(delta):
 	# smooth camera movement
@@ -95,9 +95,9 @@ func _process(delta):
 func _input(event):
 	if event is InputEventMouseButton and event.is_pressed():
 		zooming = true
-		if event.button_index == BUTTON_WHEEL_UP:
+		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
 			zoomfactor -= 0.01 * zoomspeed
-		if event.button_index == BUTTON_WHEEL_DOWN:
+		if event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
 			zoomfactor += 0.01 * zoomspeed
 		zoompos = get_global_mouse_position()
 	else:
@@ -108,12 +108,12 @@ func _input(event):
 		mousePosGlobal = get_global_mouse_position()
 
 func draw_area(s = true):
-		rectd.rect_size = Vector2(abs(startv.x - endv.x), abs(startv.y - endv.y))
+		rectd.size = Vector2(abs(startv.x - endv.x), abs(startv.y - endv.y))
 
 		var pos = Vector2()
 		pos.x = min(startv.x, endv.x)
 		pos.y = min(startv.y, endv.y)
-		pos.y -= OS.window_size.y
-		rectd.rect_position = pos
+		pos.y -= get_window().size.y
+		rectd.position = pos
 
-		rectd.rect_size *= int(s)
+		rectd.size *= int(s)

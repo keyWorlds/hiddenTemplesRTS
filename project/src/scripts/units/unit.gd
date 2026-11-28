@@ -1,21 +1,21 @@
-extends KinematicBody2D
+extends CharacterBody2D
 
-export var selected = false setget set_selected
+@export var selected = false: set = set_selected
 
-export var speed = 180
+@export var speed = 180
 
-onready var box = $SelectionBox
-onready var label = $UnitLabel
-onready var lifebar = $LifeBar
-onready var sprite = $BasicUnitSprite
-onready var timer = $Timer
+@onready var box = $SelectionBox
+@onready var label = $UnitLabel
+@onready var lifebar = $LifeBar
+@onready var sprite = $BasicUnitSprite
+@onready var timer = $Timer
 
 signal was_selected
 signal was_unselected
 
 var moveOnPath = false
 var moveTo = Vector2()
-var path = PoolVector2Array()
+var path = PackedVector2Array()
 var initialPos = Vector2()
 
 var life
@@ -30,8 +30,8 @@ var must_go_work
 var nav2d
 
 func _ready():
-	connect("was_selected", get_parent(), "select_unit")
-	connect("was_unselected", get_parent(), "deselect_unit")
+	connect("was_selected", Callable(get_parent(), "select_unit"))
+	connect("was_unselected", Callable(get_parent(), "deselect_unit"))
 	
 	life = 10
 	attack = 5
@@ -81,7 +81,7 @@ func set_selected(value):
 
 func _on_unit_input_event(viewport, event, shape_idx):
 	if event is InputEventMouseButton and event.is_pressed():
-		if event.button_index == BUTTON_LEFT:
+		if event.button_index == MOUSE_BUTTON_LEFT:
 			set_selected(not selected)
 
 # movement

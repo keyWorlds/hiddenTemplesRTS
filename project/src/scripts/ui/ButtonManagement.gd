@@ -8,4 +8,4 @@ func _pressed():
 func connect_me(obj, unit_name):
 	name = unit_name
 	$Label.text = unit_name
-	connect("button_was_pressed", obj, "button_was_pressed", [self])
+	connect("button_was_pressed", Callable(obj, "button_was_pressed").bind(self))

@@ -4,13 +4,13 @@ const RESOURCE = 10
 
 signal source_is_selected
 
-onready var SLOT1 = get_node("Slots/Slot1")
-onready var SLOT2 = get_node("Slots/Slot2")
-onready var SLOT3 = get_node("Slots/Slot3")
-onready var SLOT4 = get_node("Slots/Slot4")
+@onready var SLOT1 = get_node("Slots/Slot1")
+@onready var SLOT2 = get_node("Slots/Slot2")
+@onready var SLOT3 = get_node("Slots/Slot3")
+@onready var SLOT4 = get_node("Slots/Slot4")
 
 func _ready():
-	connect("source_is_selected", get_parent().get_parent(), "select_source")
+	connect("source_is_selected", Callable(get_parent().get_parent(), "select_source"))
 
 # TODO: select all units in this task
 # dont delete
@@ -43,7 +43,7 @@ func unit_works_in_slot(slot, unit):
 
 func _on_Task_input_event(viewport, event, shape_idx):
 	if event is InputEventMouseButton and event.is_pressed():
-		if event.button_index == BUTTON_RIGHT:
+		if event.button_index == MOUSE_BUTTON_RIGHT:
 			print("emit signal!")
 			emit_signal("source_is_selected")
 			

@@ -11,8 +11,8 @@ scale = Vector2( 2.57282, 2.65764 )
 shape = SubResource( 1 )
 
 [node name="ColorRect" type="ColorRect" parent="."]
-margin_left = -31.0
-margin_top = -30.0
-margin_right = 35.0
-margin_bottom = 35.0
+offset_left = -31.0
+offset_top = -30.0
+offset_right = 35.0
+offset_bottom = 35.0
 color = Color( 1, 1, 1, 0.447529 )
