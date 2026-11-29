@@ -11,13 +11,12 @@ func _ready():
 	read_files()
 
 func read_files():
-	var dir = DirAccess.new()
-	dir.open("user://")
-	if not dir.dir_exists(SAVING_PATH):
-		dir.make_dir(SAVING_PATH)
-	dir.open(SAVING_PATH)
+	DirAccess.make_dir_recursive_absolute(SAVING_PATH)
+	var dir = DirAccess.open(SAVING_PATH)
+	if dir == null:
+		return
 	
-	dir.list_dir_begin() # TODOConverter3To4 fill missing arguments https://github.com/godotengine/godot/pull/40547
+	dir.list_dir_begin()
 	while true:
 		var file = dir.get_next()
 		if file == "":
@@ -44,4 +43,4 @@ func _on_LoadButton_pressed():
 	# pass it to main scene, start game!
 	LoadedGames.loaded_game = selectedGame
 	if LoadedGames.loaded_game != null:
-		get_tree().change_scene_to_file("res://src/scenes/ui/Main.tscn")
+		get_tree().change_scene_to_file("res://src/scenes/Main.tscn")

@@ -43,8 +43,8 @@ func _process(delta):
 					   - int(Input.is_action_pressed("ui_left")))
 	var ymov = (int(Input.is_action_pressed("ui_down"))
 					   - int(Input.is_action_pressed("ui_up")))	
-	position.x = lerp(position.x, position.x + xmov * camera_speed * zoom.x, camera_speed * delta)
-	position.y = lerp(position.y, position.y + ymov * camera_speed * zoom.y, camera_speed * delta)
+	position.x = lerp(position.x, position.x + xmov * camera_speed / zoom.x, camera_speed * delta)
+	position.y = lerp(position.y, position.y + ymov * camera_speed / zoom.y, camera_speed * delta)
 	
 #	if Input.is_key_pressed(KEY_CONTROL):
 		#check mousepos
@@ -96,9 +96,9 @@ func _input(event):
 	if event is InputEventMouseButton and event.is_pressed():
 		zooming = true
 		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
-			zoomfactor -= 0.01 * zoomspeed
-		if event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
 			zoomfactor += 0.01 * zoomspeed
+		if event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			zoomfactor -= 0.01 * zoomspeed
 		zoompos = get_global_mouse_position()
 	else:
 		zooming = false

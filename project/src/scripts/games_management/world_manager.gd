@@ -68,47 +68,42 @@ func deselect_unit(unit):
 # area selection (wip)
 
 func areaSelected(obj):
-	var start = obj.start
-	var end = obj.end
-	
-	var area = area2d.instantiate()
-	add_child(area)
-
-	var body_list = area.get_overlapping_bodies()
-	print(body_list)
-	for i in body_list:
-		if i.is_in_group("units"): 
-			selected_units.append(i)
+	var corner_a = obj.start
+	var corner_b = obj.end
+	var area = [
+		Vector2(min(corner_a.x, corner_b.x), min(corner_a.y, corner_b.y)),
+		Vector2(max(corner_a.x, corner_b.x), max(corner_a.y, corner_b.y))]
 	
 	if not Input.is_key_pressed(KEY_SHIFT):
 		deselect_all_units()
-	for u in selected_units:
-		u.selected = not u.selected
+	for u in get_units_in_area(area):
+		u.set_selected(true)
 
 func get_units_in_area(area):
 	var u = []
-	for unit in units:
+	for unit in get_tree().get_nodes_in_group("units"):
 		if unit.position.x > area[0].x and unit.position.x < area[1].x:
 			if unit.position.y > area[0].y and unit.position.y < area[1].y:
 				u.append(unit)
 	return u
 
 func deselect_all_units():
-	while selected_units.size() > 0:
-		selected_units[0].set_selected(false)
+	for unit in selected_units.duplicate():
+		unit.set_selected(false)
+	selected_units.clear()
 
 func start_move_selection(obj):
 	for unit in selected_units:
 		var posss = get_global_mouse_position()
-		var path = unit.nav2d.get_simple_path(unit.position, posss)
-		unit.path = path
+		var nav_map = unit.get_world_2d().get_navigation_map()
+		unit.path = NavigationServer2D.map_get_path(nav_map, unit.position, posss, true)
 
 # gui
 
 ## exit game controller
 
 func _on_ExitButton_pressed():
-	exitDialog.popup()
+	exitDialog.popup_centered()
 
 func _on_ExitDialog_confirmed():
 	get_tree().change_scene_to_file("res://src/scenes/ui/Menu.tscn")

@@ -8,14 +8,6 @@
 
 [sub_resource type="RectangleShape2D" id=1]
 
-[sub_resource type="FontFile" id=2]
-font_path = "res://assets/fonts/kenvector_future_thinn.ttf"
-
-[sub_resource type="FontFile" id=3]
-size = 17
-use_filter = true
-font_data = SubResource( 2 )
-
 [node name="Unit" type="CharacterBody2D" groups=[
 "units",
 ]]
@@ -46,7 +38,7 @@ offset_left = -19.0
 offset_top = -66.0
 offset_right = 21.0
 offset_bottom = -46.0
-theme_override_fonts/font = SubResource( 3 )
+theme_override_font_sizes/font_size = 17
 text = "Unit"
 
 [node name="LifeBar" type="TextureProgressBar" parent="."]

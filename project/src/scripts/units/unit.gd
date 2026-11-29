@@ -10,8 +10,8 @@ extends CharacterBody2D
 @onready var sprite = $BasicUnitSprite
 @onready var timer = $Timer
 
-signal was_selected
-signal was_unselected
+signal was_selected(unit)
+signal was_unselected(unit)
 
 var moveOnPath = false
 var moveTo = Vector2()
@@ -62,7 +62,7 @@ func _process(delta):
 		else:
 			# The player get to the next point
 			position = path[0]
-			path.remove(0)
+			path.remove_at(0)
 		# Update the distance to walk
 		distance_to_walk -= distance_to_next_point
 
@@ -91,7 +91,7 @@ func move_towards(pos, point, delta):
 	v *= delta * speed
 	position += v
 	if position.distance_squared_to(point) < 9:
-		path.remove(0)
+		path.remove_at(0)
 		initialPos = position
 
 func moveUnit(point):

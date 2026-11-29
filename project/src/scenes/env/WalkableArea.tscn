@@ -15,7 +15,7 @@ extents = Vector2( 317.265, 257.309 )
 [node name="WalkableArea" type="Area2D"]
 script = ExtResource( 2 )
 
-[node name="Navigation2D" type="Navigation2D" parent="."]
+[node name="Navigation2D" type="Node2D" parent="."]
 
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="Navigation2D"]
 navigation_polygon = SubResource( 1 )

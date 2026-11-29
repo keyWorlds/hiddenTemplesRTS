@@ -35,4 +35,5 @@ ui_right_mouse_button={
 [rendering]
 
 environment/defaults/default_environment="res://assets/art/tileset/default_env.tres"
-quality/driver/driver_name="GLES2"
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"

@@ -6,7 +6,7 @@ var currentPos
 var camera
 var selectableObjects = []
 
-func _ready(true):
+func _ready():
 	set_process(true)
 
 func createBox(pos):
@@ -26,4 +26,4 @@ func createBox(pos):
 func selectObjects():
 	var selectionRect = get_rect()
 	for u in selectableObjects:
-			u.emit_signal("set_selected", selectionRect.has_point(u.get_pos()))
+			u.set_selected(selectionRect.has_point(u.position))

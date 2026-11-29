@@ -11,8 +11,11 @@ signal pop_sheltered_unit
 var units_sheltered = []
 
 func _ready():
-	connect("was_selected", Callable(get_parent(), "select_cu"))
-	connect("was_unselected", Callable(get_parent(), "unselect_cu"))
+	var parent = get_parent()
+	if parent and parent.has_method("select_cu"):
+		connect("was_selected", Callable(parent, "select_cu"))
+	if parent and parent.has_method("unselect_cu"):
+		connect("was_unselected", Callable(parent, "unselect_cu"))
 	
 	box.visible = false
 
@@ -37,10 +40,10 @@ func _on_CU_body_entered(body):
 		units_sheltered.append(body)
 		body.must_take_shelter = false
 		body.set_selected(false)
-		print("units sheltered " + String(units_sheltered.size()))
+		print("units sheltered " + str(units_sheltered.size()))
 		body.queue_free()
 
 func pop_sheltered_units():
 	if units_sheltered.size() > 0:
 		#var poped_unit = units_sheltered.pop_back()
-		print("poped units! (" + String(units_sheltered.size()) + ")")
+		print("poped units! (" + str(units_sheltered.size()) + ")")

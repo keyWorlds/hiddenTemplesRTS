@@ -10,7 +10,9 @@ signal source_is_selected
 @onready var SLOT4 = get_node("Slots/Slot4")
 
 func _ready():
-	connect("source_is_selected", Callable(get_parent().get_parent(), "select_source"))
+	var world = get_parent().get_parent() if get_parent() else null
+	if world and world.has_method("select_source"):
+		connect("source_is_selected", Callable(world, "select_source"))
 
 # TODO: select all units in this task
 # dont delete
