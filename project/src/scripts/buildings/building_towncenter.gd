@@ -1,8 +1,8 @@
 extends Area2D
 
-export var selected = false setget set_selected
+@export var selected = false: set = set_selected
 
-onready var box = $SelectionBox
+@onready var box = $SelectionBox
 
 signal was_selected
 signal was_unselected
@@ -11,8 +11,8 @@ signal pop_sheltered_unit
 var units_sheltered = []
 
 func _ready():
-	connect("was_selected", get_parent(), "select_cu")
-	connect("was_unselected", get_parent(), "unselect_cu")
+	connect("was_selected", Callable(get_parent(), "select_cu"))
+	connect("was_unselected", Callable(get_parent(), "unselect_cu"))
 	
 	box.visible = false
 
@@ -27,9 +27,9 @@ func set_selected(value):
 
 func _on_building_input_event(viewport, event, shape_idx):
 	if event is InputEventMouseButton and event.is_pressed():
-		if event.button_index == BUTTON_LEFT:
+		if event.button_index == MOUSE_BUTTON_LEFT:
 			set_selected(not selected)
-		if event.button_index == BUTTON_RIGHT:
+		if event.button_index == MOUSE_BUTTON_RIGHT:
 			emit_signal("was_selected")
 
 func _on_CU_body_entered(body):

@@ -7,4 +7,4 @@ func _pressed():
 
 func connect_me(obj, text):
 	$Label.text = text
-	connect("pop_unit", obj, "pop_unit")
+	connect("pop_unit", Callable(obj, "pop_unit"))
