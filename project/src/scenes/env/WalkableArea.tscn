@@ -1,40 +1,190 @@
-[gd_scene load_steps=6 format=2]
+[gd_scene format=3]
 
-[ext_resource path="res://assets/art/tileset/env.res" type="TileSet" id=1]
-[ext_resource path="res://src/scripts/env/WalkableArea.gd" type="Script" id=2]
-[ext_resource path="res://assets/art/tileset/paths.res" type="TileSet" id=3]
+[ext_resource type="Script" path="res://src/scripts/env/WalkableArea.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/art/sprites/Tile/medievalTile_02.png" id="2_83oh8"]
+[ext_resource type="Texture2D" path="res://assets/art/sprites/Tile/medievalTile_14.png" id="3_spuu0"]
+[ext_resource type="Texture2D" path="res://assets/art/sprites/Tile/medievalTile_15.png" id="4_785mk"]
+[ext_resource type="Texture2D" path="res://assets/art/sprites/Tile/medievalTile_28.png" id="5_8rw70"]
+[ext_resource type="Texture2D" path="res://assets/art/sprites/Tile/medievalTile_30.png" id="6_p8fjt"]
+[ext_resource type="Texture2D" path="res://assets/art/sprites/Tile/medievalTile_57.png" id="7_8vqa7"]
+[ext_resource type="Texture2D" path="res://assets/art/sprites/Tile/medievalTile_08.png" id="8_gxm1w"]
+[ext_resource type="Texture2D" path="res://assets/art/sprites/Tile/medievalTile_09.png" id="9_c5ykt"]
+[ext_resource type="Texture2D" path="res://assets/art/sprites/Tile/medievalTile_36.png" id="10_gebb4"]
+[ext_resource type="Texture2D" path="res://assets/art/sprites/Tile/medievalTile_37.png" id="11_ddfh7"]
+[ext_resource type="Texture2D" path="res://assets/art/sprites/Tile/medievalTile_38.png" id="12_j00nq"]
+[ext_resource type="Texture2D" path="res://assets/art/sprites/Tile/medievalTile_39.png" id="13_ydr6q"]
+[ext_resource type="Texture2D" path="res://assets/art/sprites/Tile/medievalTile_40.png" id="14_6rofg"]
+[ext_resource type="Texture2D" path="res://assets/art/sprites/Tile/medievalTile_10.png" id="15_esgxt"]
+[ext_resource type="Texture2D" path="res://assets/art/sprites/Tile/medievalTile_11.png" id="16_5sf3h"]
+[ext_resource type="Texture2D" path="res://assets/art/sprites/Tile/medievalTile_12.png" id="17_2j4sp"]
+[ext_resource type="Texture2D" path="res://assets/art/sprites/Tile/medievalTile_22.png" id="18_iiolv"]
+[ext_resource type="Texture2D" path="res://assets/art/sprites/Tile/medievalTile_23.png" id="19_si57t"]
+[ext_resource type="Texture2D" path="res://assets/art/sprites/Tile/medievalTile_24.png" id="20_vp1ks"]
+[ext_resource type="Texture2D" path="res://assets/art/sprites/Tile/medievalTile_25.png" id="21_x4lby"]
+[ext_resource type="Texture2D" path="res://assets/art/sprites/Tile/medievalTile_26.png" id="22_wc8qx"]
 
-[sub_resource type="NavigationPolygon" id=1]
-vertices = PackedVector2Array( 191.779, 383.761, 187.536, 255.068, 258.247, 255.068, 254.004, 389.418, 825.96, 253.116, 829.74, 384.147, 768.003, 385.407, 768.003, 251.856, 446.337, 513.869, 258.995, 125.864, 445.464, 128.383, 577.859, 511.04, 576.445, 580.337, 449.166, 577.509, 446.724, 64.1275, 573.976, 66.6473, 575.235, 127.124, 768.003, 127.124, 255.419, 513.869, 768.003, 506.36 )
-polygons = [ PackedInt32Array( 0, 1, 2, 3 ), PackedInt32Array( 4, 5, 6, 7 ), PackedInt32Array( 8, 2, 9, 10, 11 ), PackedInt32Array( 11, 12, 13, 8 ), PackedInt32Array( 10, 14, 15, 16, 11 ), PackedInt32Array( 16, 17, 7, 11 ), PackedInt32Array( 8, 18, 3, 2 ), PackedInt32Array( 6, 19, 11 ), PackedInt32Array( 11, 7, 6 ) ]
-outlines = [ PackedVector2Array( 258.995, 125.864, 445.464, 128.383, 446.724, 64.1275, 573.976, 66.6473, 575.235, 127.124, 768.003, 127.124, 768.003, 251.856, 825.96, 253.116, 829.74, 384.147, 768.003, 385.407, 768.003, 506.36, 577.859, 511.04, 576.445, 580.337, 449.166, 577.509, 446.337, 513.869, 255.419, 513.869, 254.004, 389.418, 191.779, 383.761, 187.536, 255.068, 258.247, 255.068 ) ]
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_6nbl1"]
+vertices = PackedVector2Array(201.46875, 374.59375, 197.86719, 265.0703, 268.1875, 265.0703, 263.90625, 380.28125, 816.22656, 262.90625, 819.4375, 374.35156, 758, 375.60938, 758, 261.64063, 455.90625, 503.8672, 268.9297, 136, 455.2578, 138.50781, 568.0625, 501.28125, 566.64844, 570.1094, 458.72656, 567.71094, 565.4297, 137.13281, 758, 137.13281, 456.53125, 74.32031, 564.1719, 76.453125, 265.3125, 503.8672, 758, 496.60156)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 2, 9, 10, 11), PackedInt32Array(11, 12, 13, 8), PackedInt32Array(14, 15, 7, 11, 10), PackedInt32Array(10, 16, 17, 14), PackedInt32Array(8, 18, 3, 2), PackedInt32Array(6, 19, 11), PackedInt32Array(11, 7, 6)])
 
-[sub_resource type="RectangleShape2D" id=2]
-extents = Vector2( 317.265, 257.309 )
+[sub_resource type="RectangleShape2D" id="2"]
+size = Vector2(634.53, 514.618)
 
-[node name="WalkableArea" type="Area2D"]
-script = ExtResource( 2 )
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_n4lx0"]
+texture = ExtResource("2_83oh8")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
 
-[node name="Navigation2D" type="Node2D" parent="."]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2v77v"]
+texture = ExtResource("3_spuu0")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
 
-[node name="NavigationRegion2D" type="NavigationRegion2D" parent="Navigation2D"]
-navigation_polygon = SubResource( 1 )
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hrxcp"]
+texture = ExtResource("4_785mk")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bxnkk"]
+texture = ExtResource("5_8rw70")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_w0op0"]
+texture = ExtResource("6_p8fjt")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_cotn1"]
+texture = ExtResource("7_8vqa7")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_1l6ll"]
+tile_size = Vector2i(64, 64)
+sources/0 = SubResource("TileSetAtlasSource_n4lx0")
+sources/1 = SubResource("TileSetAtlasSource_2v77v")
+sources/2 = SubResource("TileSetAtlasSource_hrxcp")
+sources/3 = SubResource("TileSetAtlasSource_bxnkk")
+sources/4 = SubResource("TileSetAtlasSource_w0op0")
+sources/5 = SubResource("TileSetAtlasSource_cotn1")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sccbx"]
+texture = ExtResource("8_gxm1w")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2tj33"]
+texture = ExtResource("9_c5ykt")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_v4tns"]
+texture = ExtResource("10_gebb4")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_r48v0"]
+texture = ExtResource("11_ddfh7")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jic0c"]
+texture = ExtResource("12_j00nq")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bvmih"]
+texture = ExtResource("13_ydr6q")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nlr53"]
+texture = ExtResource("14_6rofg")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jacpm"]
+texture = ExtResource("15_esgxt")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1oqhy"]
+texture = ExtResource("16_5sf3h")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_44g3w"]
+texture = ExtResource("17_2j4sp")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_m5y0x"]
+texture = ExtResource("18_iiolv")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_w26ob"]
+texture = ExtResource("19_si57t")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4j106"]
+texture = ExtResource("20_vp1ks")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fj28i"]
+texture = ExtResource("21_x4lby")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jij0l"]
+texture = ExtResource("22_wc8qx")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_lm34r"]
+tile_size = Vector2i(64, 64)
+sources/0 = SubResource("TileSetAtlasSource_sccbx")
+sources/1 = SubResource("TileSetAtlasSource_2tj33")
+sources/2 = SubResource("TileSetAtlasSource_jacpm")
+sources/3 = SubResource("TileSetAtlasSource_1oqhy")
+sources/4 = SubResource("TileSetAtlasSource_44g3w")
+sources/5 = SubResource("TileSetAtlasSource_m5y0x")
+sources/6 = SubResource("TileSetAtlasSource_w26ob")
+sources/7 = SubResource("TileSetAtlasSource_4j106")
+sources/8 = SubResource("TileSetAtlasSource_fj28i")
+sources/9 = SubResource("TileSetAtlasSource_jij0l")
+sources/10 = SubResource("TileSetAtlasSource_v4tns")
+sources/11 = SubResource("TileSetAtlasSource_r48v0")
+sources/12 = SubResource("TileSetAtlasSource_jic0c")
+sources/13 = SubResource("TileSetAtlasSource_bvmih")
+sources/14 = SubResource("TileSetAtlasSource_nlr53")
+
+[node name="WalkableArea" type="Area2D" unique_id=1802072032]
+script = ExtResource("2")
+
+[node name="Navigation2D" type="Node2D" parent="." unique_id=1725099357]
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="Navigation2D" unique_id=1785421058]
+navigation_polygon = SubResource("NavigationPolygon_6nbl1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=862353230]
 visible = false
-position = Vector2( 511.692, 319.479 )
-shape = SubResource( 2 )
+position = Vector2(511.692, 319.479)
+shape = SubResource("2")
 
-[node name="tiles" type="Node2D" parent="."]
+[node name="tiles" type="Node2D" parent="." unique_id=1968881404]
 
-[node name="tm_env" type="TileMap" parent="tiles"]
-tile_set = ExtResource( 1 )
-format = 1
-tile_data = PackedInt32Array( 65543, 5, 0, 65544, 5, 0, 131076, 5, 0, 131077, 5, 0, 131078, 5, 0, 131079, 5, 0, 131080, 5, 0, 131081, 5, 0, 131082, 5, 0, 131083, 5, 0, 196612, 5, 0, 196613, 5, 0, 196614, 5, 0, 196615, 5, 0, 196616, 5, 0, 196617, 5, 0, 196618, 5, 0, 196619, 5, 0, 262147, 5, 0, 262148, 5, 0, 262149, 5, 0, 262150, 5, 0, 262151, 5, 0, 262152, 5, 0, 262153, 5, 0, 262154, 5, 0, 262155, 5, 0, 262156, 5, 0, 327683, 5, 0, 327684, 5, 0, 327685, 5, 0, 327686, 5, 0, 327687, 5, 0, 327688, 5, 0, 327689, 5, 0, 327690, 5, 0, 327691, 5, 0, 327692, 5, 0, 393220, 5, 0, 393221, 5, 0, 393222, 5, 0, 393223, 5, 0, 393224, 5, 0, 393225, 5, 0, 393226, 5, 0, 393227, 5, 0, 458756, 5, 0, 458757, 5, 0, 458758, 5, 0, 458759, 5, 0, 458760, 5, 0, 458761, 5, 0, 458762, 5, 0, 458763, 5, 0, 524295, 5, 0, 524296, 5, 0 )
+[node name="tm_env" type="TileMap" parent="tiles" unique_id=1194121168]
+tile_set = SubResource("TileSet_1l6ll")
+format = 2
+layer_0/tile_data = PackedInt32Array(65543, 5, 0, 65544, 5, 0, 131076, 5, 0, 131077, 5, 0, 131078, 5, 0, 131079, 5, 0, 131080, 5, 0, 131081, 5, 0, 131082, 5, 0, 131083, 5, 0, 196612, 5, 0, 196613, 5, 0, 196614, 5, 0, 196615, 5, 0, 196616, 5, 0, 196617, 5, 0, 196618, 5, 0, 196619, 5, 0, 262147, 5, 0, 262148, 5, 0, 262149, 5, 0, 262150, 5, 0, 262151, 5, 0, 262152, 5, 0, 262153, 5, 0, 262154, 5, 0, 262155, 5, 0, 262156, 5, 0, 327683, 5, 0, 327684, 5, 0, 327685, 5, 0, 327686, 5, 0, 327687, 5, 0, 327688, 5, 0, 327689, 5, 0, 327690, 5, 0, 327691, 5, 0, 327692, 5, 0, 393220, 5, 0, 393221, 5, 0, 393222, 5, 0, 393223, 5, 0, 393224, 5, 0, 393225, 5, 0, 393226, 5, 0, 393227, 5, 0, 458756, 5, 0, 458757, 5, 0, 458758, 5, 0, 458759, 5, 0, 458760, 5, 0, 458761, 5, 0, 458762, 5, 0, 458763, 5, 0, 524295, 5, 0, 524296, 5, 0)
 
-[node name="tm_paths" type="TileMap" parent="tiles"]
-position = Vector2( 1.85059, 0 )
-tile_set = ExtResource( 3 )
-format = 1
+[node name="tm_paths" type="TileMap" parent="tiles" unique_id=575677803]
+position = Vector2(1.85059, 0)
+tile_set = SubResource("TileSet_lm34r")
+format = 2
 
 [connection signal="body_entered" from="." to="." method="_on_WalkableArea_body_entered"]

@@ -31,16 +31,18 @@ Godot project lives in `project/` (main scene `src/scenes/ui/Menu.tscn`); code i
 - [x] Untracked generated files (`project/.godot/`, `project/.import/`, root `.import/`); Godot regenerates them on open
 - [ ] `Main.tscn` is still `format=2` (Godot 3 style); re-save all scenes in the Godot 4 editor
 - [x] `Navigation2D` nodes replaced by plain `Node2D` parents in `WalkableArea.tscn` / `building_base.tscn`; units get the `NavigationRegion2D` as `nav2d`
-- [ ] `TileMap`/`TileSet` (`TilesetEnv`, `TilesetPaths`, `WalkableArea`) not rebuilt for Godot 4
-- [x] `unit.gd`: `path.remove_at(0)`; `start_move_selection` uses `NavigationServer2D.map_get_path` (still manual path following; `NavigationAgent2D` later; navigation polygon needs re-bake)
+- [x] `WalkableArea.tscn` TileMaps/TileSets migrated to Godot 4 atlas sources; all 56 environment cells preserved and the 15-source path TileSet restored
+- [x] Navigation polygon rebuilt from its saved outlines; startup map synchronization now enables path queries
+- [x] Godot 4.7.2 headless smoke test confirms both areas retain 56 cells and a unit moves along a generated path (`project/tests/tilemap_migration_smoke.gd`)
+- [x] `unit.gd`: `path.remove_at(0)`; `start_move_selection` uses `NavigationServer2D.map_get_path` (still manual path following; `NavigationAgent2D` later)
 - [x] `selection_box.gd` fixed: `_ready()`, `u.position`, `u.set_selected(...)` (not run; drag-box wiring still untested)
 - [x] `load.gd`: `DirAccess.open()` (Godot 4 has no `DirAccess.new()` + `open`), fixed Load → Main path (`src/scenes/Main.tscn`)
 - [ ] Godot 4 `Camera2D.zoom` is inverted vs Godot 3 (bigger = closer); `camera2d.gd` zoom/pan logic needs a check
 - [x] Removed `kenvector_future_thinn.ttf` (crashed Godot 4 import): Buttons/ButtonsCU/unit labels now use the default theme font (size 17 where set). `kenvector_future.ttf` is unused; if it also crashes the import, delete it
 - [x] Runtime-crash audit (static, not run): null `unit.nav2d` on right-click move, drag-select rewritten (no more empty `Area2D` query / endless `deselect_all_units` loop), camera zoom direction and pan speed for Godot 4 `zoom`, signal params, `ExitDialog.popup_centered()`, Label/TextureButton props (`horizontal_alignment`, `ignore_texture_size`), guarded `connect()` to missing parent methods
-- [x] Move command no longer depends on `unit.nav2d` (was a `Node2D`, crashing with `get_simple_path`): `start_move_selection` queries `NavigationServer2D.map_get_path` on the unit's world 2D navigation map, which all `NavigationRegion2D` nodes join. No other `get_simple_path` calls remain (not run; polygons may need a re-bake)
+- [x] Move command no longer depends on `unit.nav2d` (was a `Node2D`, crashing with `get_simple_path`): `start_move_selection` queries `NavigationServer2D.map_get_path` on the unit's world 2D navigation map, which all `NavigationRegion2D` nodes join. The navigation path and unit movement are smoke-tested.
 - [ ] Re-check collision layers, `Area2D` signals, `Camera2D` zoom, dialogs
-- [ ] Manual regression run in Godot 4 (no verification recorded yet)
+- [ ] Manual regression run in Godot 4 (GUI/input interactions remain unverified)
 - [ ] Export presets and templates
 
 ## Implemented (pre-migration features; need re-verification in Godot 4)
@@ -72,7 +74,7 @@ Godot project lives in `project/` (main scene `src/scenes/ui/Menu.tscn`); code i
 
 1. [x] Migrate project to Godot 4 and merge into `dev`
 2. [x] Clean repo: Godot `.gitignore`, untrack `.godot/` and `.import/`, fix GLES2 setting
-3. [ ] Finish scene/TileMap/navigation conversion; get the movement loop running
+3. [~] Migrate remaining scenes and complete a manual regression pass; `WalkableArea` TileMaps/navigation and headless movement are verified
 4. [ ] Fix `selection_box.gd`; regression-test all "Implemented" features
 5. [ ] Gather loop + resource counter; non-destructive shelter; save/load
 6. [ ] Export presets and smoke-tested Windows build

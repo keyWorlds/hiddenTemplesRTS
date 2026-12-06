@@ -21,6 +21,7 @@ var resources = 0
 
 func _ready():
 	units = get_tree().get_nodes_in_group("units")
+	NavigationServer2D.map_force_update(get_world_2d().get_navigation_map())
 #	cu = get_node("CU")
 #	spawner = get_node("UnitSpawner")
 	

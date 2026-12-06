@@ -7,7 +7,7 @@
 
 - [x] Godot 4 conversion merged into `dev`
 - [x] Clean `.gitignore`, generated caches untracked
-- [ ] Scenes, TileMaps and navigation working in Godot 4 (movement loop runs)
+- [~] `WalkableArea` TileMaps/TileSets and navigation migrated; 56 cells per area and unit path-following pass headless smoke tests. Remaining scenes and GUI regression are open.
 - [ ] Regression pass of existing features; remove debug prints
 - [ ] Export preset + smoke-tested Windows build
 
