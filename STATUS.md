@@ -35,7 +35,7 @@ Godot project lives in `project/` (main scene `src/scenes/ui/Menu.tscn`); code i
 - [x] Navigation polygon rebuilt from its saved outlines; startup map synchronization now enables path queries
 - [x] Godot 4.7.2 headless smoke test confirms both areas retain 56 cells and a unit moves along a generated path (`project/tests/tilemap_migration_smoke.gd`)
 - [x] `unit.gd`: `path.remove_at(0)`; `start_move_selection` uses `NavigationServer2D.map_get_path` (still manual path following; `NavigationAgent2D` later)
-- [x] `selection_box.gd` fixed: `_ready()`, `u.position`, `u.set_selected(...)` (not run; drag-box wiring still untested)
+- [x] Drag-box selection now uses mouse events and world-space unit positions; reverse-direction drag and Shift-add pass a headless smoke test. The separate `SelectionBox.tscn` script remains unused.
 - [x] `load.gd`: `DirAccess.open()` (Godot 4 has no `DirAccess.new()` + `open`), fixed Load → Main path (`src/scenes/Main.tscn`)
 - [ ] Godot 4 `Camera2D.zoom` is inverted vs Godot 3 (bigger = closer); `camera2d.gd` zoom/pan logic needs a check
 - [x] Removed `kenvector_future_thinn.ttf` (crashed Godot 4 import): Buttons/ButtonsCU/unit labels now use the default theme font (size 17 where set). `kenvector_future.ttf` is unused; if it also crashes the import, delete it
@@ -59,7 +59,7 @@ Godot project lives in `project/` (main scene `src/scenes/ui/Menu.tscn`); code i
 
 ## Partial / open gameplay
 
-- [~] Drag-box selection (`selection_box.gd` broken)
+- [x] Drag-box multi-selection with Shift-add
 - [~] Resource gathering (nothing delivered, counter never updated)
 - [~] Pop sheltered units (only prints; shelter frees units)
 - [~] Load game menu (lists saves, state never loaded)
@@ -75,6 +75,6 @@ Godot project lives in `project/` (main scene `src/scenes/ui/Menu.tscn`); code i
 1. [x] Migrate project to Godot 4 and merge into `dev`
 2. [x] Clean repo: Godot `.gitignore`, untrack `.godot/` and `.import/`, fix GLES2 setting
 3. [~] Migrate remaining scenes and complete a manual regression pass; `WalkableArea` TileMaps/navigation and headless movement are verified
-4. [ ] Fix `selection_box.gd`; regression-test all "Implemented" features
+4. [x] Fix and smoke-test drag-box selection; continue manual regression testing of existing features
 5. [ ] Gather loop + resource counter; non-destructive shelter; save/load
 6. [ ] Export presets and smoke-tested Windows build

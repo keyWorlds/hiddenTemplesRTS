@@ -15,7 +15,7 @@
 
 - [x] Camera pan (keys, edge) and zoom
 - [x] Click selection with name label / life bar
-- [~] Drag-box multi-selection (`selection_box.gd` broken)
+- [x] Drag-box multi-selection with Shift-add (reverse drag and click threshold smoke-tested)
 - [ ] Control groups (Ctrl+1..9), double-click select same type
 - [ ] Camera bounds and minimap click-to-jump
 

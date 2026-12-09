@@ -36,6 +36,7 @@ signal start_move_selection
 func _ready():
 	connect("areaSelected", Callable(get_parent(), "areaSelected").bind(self))
 	connect("start_move_selection", Callable(get_parent(), "start_move_selection").bind(self))
+	rectd.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 func _process(delta):
 	# smooth camera movement
@@ -57,27 +58,6 @@ func _process(delta):
 #		elif mousepos.y > OS.window_size.y - marginY:
 #			position.y = lerp(position.y, position.y + abs(mousepos.y - OS.window_size.y + marginY)/marginY * panSpeed * zoom.y, panSpeed * delta)
 
-	# draggin!
-	if Input.is_action_just_pressed("ui_left_mouse_button"):
-		start = mousePosGlobal
-		startv = mousepos
-		isDragging = true
-	if isDragging:
-		end = mousePosGlobal
-		endv = mousepos
-		draw_area()
-	if Input.is_action_just_released("ui_left_mouse_button"):
-		if startv.distance_to(mousepos) > 20:
-			end = mousePosGlobal
-			endv = mousepos
-			isDragging = false
-			draw_area(false)
-			emit_signal("areaSelected")
-		else:
-			end = start
-			isDragging = false
-			draw_area(false)
-	
 	if Input.is_action_just_released("ui_right_mouse_button"):
 		moveToPoint = mousePosGlobal
 		emit_signal("start_move_selection")
@@ -100,20 +80,36 @@ func _input(event):
 		if event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
 			zoomfactor -= 0.01 * zoomspeed
 		zoompos = get_global_mouse_position()
+		if event.button_index == MOUSE_BUTTON_LEFT:
+			startv = event.position
+			endv = startv
+			start = get_global_mouse_position()
+			end = start
+			isDragging = true
 	else:
 		zooming = false
+
+	if event is InputEventMouseButton and not event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT and isDragging:
+		endv = event.position
+		end = get_global_mouse_position()
+		isDragging = false
+		draw_area(false)
+		if startv.distance_to(endv) > 20:
+			emit_signal("areaSelected")
 		
 	if event is InputEventMouse:
 		mousepos = event.position
 		mousePosGlobal = get_global_mouse_position()
+		if isDragging and event is InputEventMouseMotion:
+			endv = event.position
+			end = get_global_mouse_position()
+			draw_area()
 
 func draw_area(s = true):
-		rectd.size = Vector2(abs(startv.x - endv.x), abs(startv.y - endv.y))
-
-		var pos = Vector2()
-		pos.x = min(startv.x, endv.x)
-		pos.y = min(startv.y, endv.y)
-		pos.y -= get_window().size.y
-		rectd.position = pos
-
-		rectd.size *= int(s)
+	var top_left = Vector2(min(startv.x, endv.x), min(startv.y, endv.y))
+	var bottom_right = Vector2(max(startv.x, endv.x), max(startv.y, endv.y))
+	var base_transform = rectd.get_parent().get_global_transform_with_canvas()
+	rectd.position = base_transform.affine_inverse() * top_left
+	rectd.size = bottom_right - top_left
+	if not s:
+		rectd.size = Vector2.ZERO

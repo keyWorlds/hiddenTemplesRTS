@@ -71,22 +71,24 @@ func deselect_unit(unit):
 func areaSelected(obj):
 	var corner_a = obj.start
 	var corner_b = obj.end
-	var area = [
+	var selection_rect = Rect2(
 		Vector2(min(corner_a.x, corner_b.x), min(corner_a.y, corner_b.y)),
-		Vector2(max(corner_a.x, corner_b.x), max(corner_a.y, corner_b.y))]
-	
-	if not Input.is_key_pressed(KEY_SHIFT):
+		Vector2(abs(corner_a.x - corner_b.x), abs(corner_a.y - corner_b.y))
+	)
+	select_units_in_area(selection_rect, Input.is_key_pressed(KEY_SHIFT))
+
+func select_units_in_area(selection_rect: Rect2, additive: bool):
+	if not additive:
 		deselect_all_units()
-	for u in get_units_in_area(area):
+	for u in get_units_in_area(selection_rect):
 		u.set_selected(true)
 
-func get_units_in_area(area):
-	var u = []
+func get_units_in_area(selection_rect: Rect2):
+	var units_in_area = []
 	for unit in get_tree().get_nodes_in_group("units"):
-		if unit.position.x > area[0].x and unit.position.x < area[1].x:
-			if unit.position.y > area[0].y and unit.position.y < area[1].y:
-				u.append(unit)
-	return u
+		if selection_rect.has_point(unit.global_position):
+			units_in_area.append(unit)
+	return units_in_area
 
 func deselect_all_units():
 	for unit in selected_units.duplicate():
