@@ -37,11 +37,11 @@ Godot project lives in `project/` (main scene `src/scenes/ui/Menu.tscn`); code i
 - [x] `unit.gd`: `path.remove_at(0)`; `start_move_selection` uses `NavigationServer2D.map_get_path` (still manual path following; `NavigationAgent2D` later)
 - [x] Drag-box selection now uses mouse events and world-space unit positions; reverse-direction drag and Shift-add pass a headless smoke test. The separate `SelectionBox.tscn` script remains unused.
 - [x] `load.gd`: `DirAccess.open()` (Godot 4 has no `DirAccess.new()` + `open`), fixed Load → Main path (`src/scenes/Main.tscn`)
-- [ ] Godot 4 `Camera2D.zoom` is inverted vs Godot 3 (bigger = closer); `camera2d.gd` zoom/pan logic needs a check
+- [x] Godot 4 camera zoom uses a smoothed, clamped target; wheel zoom continues through mouse motion and min/max limits pass a headless smoke test (`project/tests/camera_zoom_smoke.gd`)
 - [x] Removed `kenvector_future_thinn.ttf` (crashed Godot 4 import): Buttons/ButtonsCU/unit labels now use the default theme font (size 17 where set). `kenvector_future.ttf` is unused; if it also crashes the import, delete it
 - [x] Runtime-crash audit (static, not run): null `unit.nav2d` on right-click move, drag-select rewritten (no more empty `Area2D` query / endless `deselect_all_units` loop), camera zoom direction and pan speed for Godot 4 `zoom`, signal params, `ExitDialog.popup_centered()`, Label/TextureButton props (`horizontal_alignment`, `ignore_texture_size`), guarded `connect()` to missing parent methods
 - [x] Move command no longer depends on `unit.nav2d` (was a `Node2D`, crashing with `get_simple_path`): `start_move_selection` queries `NavigationServer2D.map_get_path` on the unit's world 2D navigation map, which all `NavigationRegion2D` nodes join. The navigation path and unit movement are smoke-tested.
-- [ ] Re-check collision layers, `Area2D` signals, `Camera2D` zoom, dialogs
+- [ ] Re-check collision layers, `Area2D` signals, camera pan, and dialogs (zoom is headless-tested)
 - [ ] Manual regression run in Godot 4 (GUI/input interactions remain unverified)
 - [ ] Export presets and templates
 
@@ -49,7 +49,7 @@ Godot project lives in `project/` (main scene `src/scenes/ui/Menu.tscn`); code i
 
 - [x] Main menu: Start, Load, Exit
 - [x] Scene navigation Menu / Load / Main
-- [x] Camera pan/zoom (`camera2d.gd`)
+- [x] Camera pan/zoom (`camera2d.gd`; zoom target and limits headless-tested)
 - [x] Unit click selection, name label, life bar
 - [x] Unit movement and right-click move command
 - [x] Town center: select, shelter units, spawn "brave" units

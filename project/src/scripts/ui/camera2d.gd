@@ -23,8 +23,7 @@ var endv = Vector2()
 var isDragging = false
 
 var zoompos = Vector2()
-var zoomfactor = 1.0
-var zooming = false
+var target_zoom = Vector2.ONE
 
 var moveToPoint = Vector2()
 
@@ -37,6 +36,7 @@ func _ready():
 	connect("areaSelected", Callable(get_parent(), "areaSelected").bind(self))
 	connect("start_move_selection", Callable(get_parent(), "start_move_selection").bind(self))
 	rectd.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	target_zoom = zoom.clamp(Vector2.ONE * zoommin, Vector2.ONE * zoommax)
 
 func _process(delta):
 	# smooth camera movement
@@ -62,32 +62,22 @@ func _process(delta):
 		moveToPoint = mousePosGlobal
 		emit_signal("start_move_selection")
 
-	# zoom management
-	zoom.x = lerp(zoom.x, zoom.x * zoomfactor, zoomspeed * delta)
-	zoom.y = lerp(zoom.y, zoom.y * zoomfactor, zoomspeed * delta)
-	
-	zoom.x = clamp(zoom.x, zoommin, zoommax)
-	zoom.y = clamp(zoom.y, zoommin, zoommax)
-	
-	if not zooming:
-		zoomfactor = 1.0
+	zoom = zoom.lerp(target_zoom, min(zoomspeed * delta, 1.0))
+	zoom = zoom.clamp(Vector2.ONE * zoommin, Vector2.ONE * zoommax)
 
 func _input(event):
 	if event is InputEventMouseButton and event.is_pressed():
-		zooming = true
 		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
-			zoomfactor += 0.01 * zoomspeed
+			target_zoom += Vector2.ONE * 0.01 * zoomspeed
 		if event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
-			zoomfactor -= 0.01 * zoomspeed
-		zoompos = get_global_mouse_position()
+			target_zoom -= Vector2.ONE * 0.01 * zoomspeed
+		target_zoom = target_zoom.clamp(Vector2.ONE * zoommin, Vector2.ONE * zoommax)
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			startv = event.position
 			endv = startv
 			start = get_global_mouse_position()
 			end = start
 			isDragging = true
-	else:
-		zooming = false
 
 	if event is InputEventMouseButton and not event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT and isDragging:
 		endv = event.position

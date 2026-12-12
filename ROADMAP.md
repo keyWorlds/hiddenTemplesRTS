@@ -13,7 +13,7 @@
 
 ## Phase 1 — Camera & selection
 
-- [x] Camera pan (keys, edge) and zoom
+- [~] Camera pan (keys/edge) and smoothed zoom (wheel zoom and limits headless-tested; pan/input still needs manual verification)
 - [x] Click selection with name label / life bar
 - [x] Drag-box multi-selection with Shift-add (reverse drag and click threshold smoke-tested)
 - [ ] Control groups (Ctrl+1..9), double-click select same type
